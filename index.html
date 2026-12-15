@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Feier, MBA | Strategic Business Analytics &amp; Context Finder</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #172026;
+      --muted: #4b5862;
+      --accent: #134e4a;
+      --accent-soft: #e6f0ef;
+      --border: #dfd9ce;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 52px 0 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .callout {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .callout h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">John Feier, MBA — Business Analytics</div>
+      <nav class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#context-finder">Context Finder</a>
+        <a href="https://contextfinder.johnfeier.com" target="_blank" rel="noopener">App</a>
+        <a href="mailto:john@johnfeier.com">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Independent Business Analytics &amp; Strategic Intelligence</span>
+        <h1>Surface what conventional dashboards and summaries miss.</h1>
+        <p class="lead">
+          I help decision-makers test assumptions, spot category shifts early, and anchor strategic choices
+          in auditable semantic analysis powered by <strong>Context Finder</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="mailto:john@johnfeier.com?subject=Strategic%20Analytics%20Inquiry">Request an Assessment</a>
+          <a class="btn-secondary" href="https://contextfinder.johnfeier.com" target="_blank" rel="noopener">Explore Context Finder</a>
+        </div>
+      </section>
+
+      <section id="capabilities" class="grid">
+        <article class="card">
+          <h2>What Conventional Analysis Overlooks</h2>
+          <p>Uncover structural blind spots, overlooked relationships, and shifting context that standard averages and keyword reports flatten out.</p>
+        </article>
+        <article class="card">
+          <h2>Early-Warning Category Detection</h2>
+          <p>Spot emerging market narratives, category boundaries, and demand signals before they become obvious consensus.</p>
+        </article>
+        <article class="card">
+          <h2>Pricing &amp; Positioning Stress-Testing</h2>
+          <p>Pressure-test pricing tiers, product positioning, and competitive claims against real-world framing and buyer context.</p>
+        </article>
+        <article class="card">
+          <h2>Auditable Semantic Telemetry</h2>
+          <p>Keep strategic findings traceable and inspectable with structured semantic mapping rather than opaque one-line summaries.</p>
+        </article>
+      </section>
+
+      <section id="context-finder" class="callout">
+        <h2>Built on Context Finder</h2>
+        <p>
+          Engagements pair business and financial judgment (MBA, Enrolled Agent background) with Context Finder—a
+          semantic exploration environment designed for structured synthesis, multi-angle comparison, and transparent reasoning trails.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div>John Feier, MBA &middot; <a href="mailto:john@johnfeier.com">john@johnfeier.com</a></div>
+      <div>
+        <a href="https://johnfeier.com">johnfeier.com</a> &middot;
+        <a href="https://analytics.johnfeier.com">analytics.johnfeier.com</a> &middot;
+        <a href="https://sophyx.io">sophyx.io</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
