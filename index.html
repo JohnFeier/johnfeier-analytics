@@ -3,249 +3,340 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>John Feier, MBA | Strategic Business Analytics &amp; Context Finder</title>
+  <title>Context Finder | Business Intelligence &amp; Strategic Analytics — analytics.johnfeier.com</title>
+  <meta name="description" content="Auditable semantic telemetry, early-warning category detection, and pricing and positioning stress-testing by John Feier, MBA." />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --ink: #172026;
-      --muted: #4b5862;
-      --accent: #134e4a;
-      --accent-soft: #e6f0ef;
-      --border: #dfd9ce;
+      --bg-primary: #081523;
+      --bg-secondary: #0f2236;
+      --bg-card: #132a42;
+      --text-primary: #eef4f8;
+      --text-secondary: #a8bdd0;
+      --accent-teal: #5eead4;
+      --accent-amber: #e29578;
+      --border-subtle: rgba(94, 234, 212, 0.18);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .wrap {
-      max-width: 920px;
+    .container {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 48px 24px 72px;
+      padding: 0 24px;
     }
 
     header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 20px 0;
+    }
+
+    .nav-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .brand {
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.01em;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.95rem;
+    .brand span {
+      color: var(--accent-teal);
+      font-weight: 500;
+      margin-left: 8px;
+      font-size: 0.9rem;
     }
 
-    .nav-links a {
-      color: var(--muted);
+    .nav-cta {
+      color: var(--accent-teal);
       text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--accent-teal);
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
+    .nav-cta:hover {
+      background: rgba(94, 234, 212, 0.1);
     }
 
     .hero {
-      padding: 52px 0 36px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.15;
-      margin: 0 0 18px;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 720px;
-      margin: 0 0 28px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
       align-items: center;
     }
 
+    .eyebrow {
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.18;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
     .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
+      display: inline-block;
+      background-color: var(--accent-teal);
+      color: #06131f;
+      font-weight: 700;
       text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.98rem;
+      padding: 13px 24px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: opacity 0.2s ease;
     }
 
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.98rem;
+    .btn-primary:hover {
+      opacity: 0.9;
     }
 
-    .grid {
+    .hero-visual img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 680px;
+    }
+
+    .pillars {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 26px;
     }
 
-    .card h2 {
-      font-size: 1.08rem;
-      margin: 0 0 8px;
+    .card h3 {
+      color: var(--accent-teal);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
     }
 
     .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
     }
 
-    .callout {
-      margin-top: 32px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 24px;
+    .engagement-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
     }
 
-    .callout h2 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin-bottom: 8px;
     }
 
-    .callout p {
-      margin: 0;
-      color: var(--muted);
+    .principal-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .principal-info h2 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .principal-role {
+      color: var(--accent-teal);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .principal-bio {
+      color: var(--text-secondary);
+      max-width: 620px;
+      font-size: 0.95rem;
     }
 
     footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     footer a {
-      color: var(--accent);
+      color: var(--accent-teal);
       text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .pillars, .engagement-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 2rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">John Feier, MBA — Business Analytics</div>
-      <nav class="nav-links">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#context-finder">Context Finder</a>
-        <a href="https://contextfinder.johnfeier.com" target="_blank" rel="noopener">App</a>
-        <a href="mailto:john@johnfeier.com">Contact</a>
-      </nav>
-    </header>
 
-    <main>
-      <section class="hero">
-        <span class="eyebrow">Independent Business Analytics &amp; Strategic Intelligence</span>
-        <h1>Surface what conventional dashboards and summaries miss.</h1>
-        <p class="lead">
-          I help decision-makers test assumptions, spot category shifts early, and anchor strategic choices
-          in auditable semantic analysis powered by <strong>Context Finder</strong>.
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="mailto:john@johnfeier.com?subject=Strategic%20Analytics%20Inquiry">Request an Assessment</a>
-          <a class="btn-secondary" href="https://contextfinder.johnfeier.com" target="_blank" rel="noopener">Explore Context Finder</a>
-        </div>
-      </section>
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">CONTEXT FINDER <span>analytics.johnfeier.com</span></div>
+      <a href="mailto:john@johnfeier.com?subject=Context%20Finder%20Analytical%20Briefing" class="nav-cta">Request Analytical Briefing</a>
+    </div>
+  </header>
 
-      <section id="capabilities" class="grid">
-        <article class="card">
-          <h2>What Conventional Analysis Overlooks</h2>
-          <p>Uncover structural blind spots, overlooked relationships, and shifting context that standard averages and keyword reports flatten out.</p>
-        </article>
-        <article class="card">
-          <h2>Early-Warning Category Detection</h2>
-          <p>Spot emerging market narratives, category boundaries, and demand signals before they become obvious consensus.</p>
-        </article>
-        <article class="card">
-          <h2>Pricing &amp; Positioning Stress-Testing</h2>
-          <p>Pressure-test pricing tiers, product positioning, and competitive claims against real-world framing and buyer context.</p>
-        </article>
-        <article class="card">
-          <h2>Auditable Semantic Telemetry</h2>
-          <p>Keep strategic findings traceable and inspectable with structured semantic mapping rather than opaque one-line summaries.</p>
-        </article>
-      </section>
-
-      <section id="context-finder" class="callout">
-        <h2>Built on Context Finder</h2>
-        <p>
-          Engagements pair business and financial judgment (MBA, Enrolled Agent background) with Context Finder—a
-          semantic exploration environment designed for structured synthesis, multi-angle comparison, and transparent reasoning trails.
-        </p>
-      </section>
-    </main>
-
-    <footer>
-      <div>John Feier, MBA &middot; <a href="mailto:john@johnfeier.com">john@johnfeier.com</a></div>
+  <main class="container">
+    <section class="hero">
       <div>
-        <a href="https://johnfeier.com">johnfeier.com</a> &middot;
-        <a href="https://analytics.johnfeier.com">analytics.johnfeier.com</a> &middot;
-        <a href="https://sophyx.io">sophyx.io</a>
+        <div class="eyebrow">Business Intelligence &amp; Strategic Analytics</div>
+        <h1>Discover what conventional analysis overlooks.</h1>
+        <p class="hero-sub">
+          Structured semantic telemetry for leadership teams, strategy leads, and analysts evaluating market drift, disclosure shifts, and competitive positioning.
+        </p>
+        <a href="mailto:john@johnfeier.com?subject=Context%20Finder%20Demonstration%20Inquiry" class="btn-primary">Schedule an Analytical Demonstration</a>
       </div>
-    </footer>
-  </div>
+      <div class="hero-visual">
+        <img src="hero-telemetry.jpg" alt="Context Finder semantic telemetry network visualization" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Core Analytical Capabilities</h2>
+      <p class="section-lead">
+        Keyword search counts surface frequency; traditional sentiment scores flatten nuance. Context Finder maps domain-level structural movement across filings, market messaging, and product catalogs.
+      </p>
+      <div class="pillars">
+        <div class="card">
+          <h3>Early-Warning Category Detection</h3>
+          <p>
+            Identify emerging thematic convergence and narrative divergence across multi-quarter earnings transcripts, industry commentary, and regulatory disclosures before lagging KPIs move.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Pricing &amp; Positioning Stress-Testing</h3>
+          <p>
+            Audit how your value proposition, tier structure, and category language hold up against direct and adjacent competitors—exposing crowded claims and uncontested white space.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Auditable Semantic Telemetry</h3>
+          <p>
+            Every signal traces back to deterministic domain classifications and reproducible analytical artifacts—built for executive review rather than opaque black-box summaries.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Analytical Demonstrations &amp; Strategic Assessments</h2>
+      <p class="section-lead">
+        Scoped, fixed-deliverable engagements designed to deliver decision-ready findings without multi-month software integration.
+      </p>
+      <div class="engagement-grid">
+        <div class="card">
+          <div class="badge">Diagnostic Assessment</div>
+          <h3>Disclosure &amp; Narrative Drift Audit</h3>
+          <p>
+            Comparative multi-period telemetry across 10-K/10-Q MD&amp;A sections, risk factors, and earnings call language to surface subtle shifts in operational emphasis and risk framing.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Market Intelligence</div>
+          <h3>Competitive Positioning &amp; Catalog Stress-Test</h3>
+          <p>
+            Cross-competitor semantic mapping of product positioning, pricing tiers, and buyer-intent framing to pinpoint differentiation gaps and margin-preserving messaging angles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="principal-box">
+        <div class="principal-info">
+          <h2>John Feier, MBA</h2>
+          <div class="principal-role">Independent Business Analytics Consultant</div>
+          <p class="principal-bio">
+            Combining graduate training in accounting and financial analysis with custom semantic classification architecture, John Feier provides independent strategic assessments and bespoke analytical demonstrations through Context Finder.
+          </p>
+        </div>
+        <a href="mailto:john@johnfeier.com?subject=Context%20Finder%20Consultation" class="btn-primary">Contact John Feier</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>&copy; 2026 John Feier &middot; <a href="https://contextfinder.johnfeier.com">Context Finder</a> &middot; <a href="https://sophyx.io">sophyx.io</a></div>
+    <div>Business Intelligence &amp; Strategic Analytics</div>
+  </footer>
+
 </body>
 </html>
