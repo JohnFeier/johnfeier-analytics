@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix (NFLX) 5-Year Disclosure Drift Audit | Sophyx</title>
+  <meta name="description" content="Audit-grade semantic telemetry across Netflix Form 10-K filings (FY2021–FY2025), paired with contemporaneous business press. Prepared by John Feier, MBA | Powered by Context Finder." />
+  <style>
+    :root {
+      --bg: #f9f8f6;
+      --surface: #ffffff;
+      --ink: #1a1d20;
+      --muted: #5b6169;
+      --accent: #c5a059;
+      --rule: #e4e0d8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header.site-nav {
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 0;
+      font-size: 0.9rem;
+    }
+
+    header.site-nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    nav.links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    nav.links a:hover { color: var(--ink); }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 56px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.18;
+      font-weight: 400;
+      margin: 0 0 16px;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 720px;
+    }
+
+    .byline {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 36px;
+    }
+
+    .proof-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    .proof-link:hover { opacity: 0.75; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin: 28px 0 40px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 18px 20px;
+    }
+
+    .kpi .value {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--ink);
+      display: block;
+    }
+
+    .kpi .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin: 48px 0 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 28px 0 8px;
+      color: var(--ink);
+    }
+
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .timeline-grid h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    @media (max-width: 680px) {
+      .timeline-grid { grid-template-columns: 1fr; }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 32px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: #f3f1ec;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .cta-box {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 36px 32px;
+      margin: 56px 0 64px;
+    }
+
+    .cta-box h2 {
+      color: var(--bg);
+      border-top: none;
+      margin: 0 0 10px;
+      padding-top: 0;
+    }
+
+    .cta-box p {
+      color: #d6d3cb;
+      margin: 0 0 22px;
+      max-width: 620px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 22px;
+      font-size: 0.92rem;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 28px 0 48px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="container">
+      <a href="/" class="brand">SOPHYX</a>
+      <nav class="links">
+        <a href="/">Overview</a>
+        <a href="/methodology.html">Methodology</a>
+        <a href="mailto:john@johnfeier.com">Inquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Flagship Case Study &middot; Disclosure &amp; Narrative Drift Audit</div>
+    <h1>When Netflix Had to Redefine Itself: A 5-Year Disclosure Drift Audit (FY2021&ndash;FY2025)</h1>
+    <p class="subtitle">
+      How Context Finder semantic telemetry tracked the structural shifts inside Netflix&rsquo;s Form 10-K filings alongside contemporaneous business press&mdash;showing what management suddenly had to define before consensus caught up.
+    </p>
+    <div class="byline">
+      Prepared by <strong>John Feier, MBA</strong> &nbsp;&middot;&nbsp; Independent Business Analytics Consultant &nbsp;&middot;&nbsp; Powered by <strong>Context Finder</strong>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <span class="value">$45.2B</span>
+        <span class="label">FY2025 Revenue (+15.9% YoY)</span>
+      </div>
+      <div class="kpi">
+        <span class="value">29.5%</span>
+        <span class="label">FY2025 Operating Margin</span>
+      </div>
+      <div class="kpi">
+        <span class="value">33 Risks</span>
+        <span class="label">FY2025 Item 1A (+2 New vs FY24)</span>
+      </div>
+      <div class="kpi">
+        <span class="value"><a href="/methodology.html" class="proof-link">1,686 shifts</a></span>
+        <span class="label">Full Corpus Benchmark</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Scope &amp; Disclaimer:</strong> A semantic shift in corporate filings is an <em>investigative signal</em>&mdash;indicating where management was forced to add new operational language, dependencies, or legal caveats. It is not an automated buy/sell prediction. Every disclosure referenced below links directly to primary SEC filings for independent verification.
+    </div>
+
+    <h2>1. Audit Scope &amp; Corpus</h2>
+    <ul>
+      <li><strong>Entity:</strong> Netflix, Inc. (Ticker: <code>NFLX</code> &middot; CIK: <code>0001065280</code>)</li>
+      <li><strong>Filing Window:</strong> Five consecutive Form 10-K annual reports through the FY2024 10-K (filed January 27, 2025) and FY2025 10-K (filed January 23, 2026)</li>
+      <li><strong>Sections Audited:</strong> Item 1A (Risk Factors), Item 7 (MD&amp;A), and Financial Statement Footnotes</li>
+      <li><strong>Methodological Contrast:</strong> Keyword counts measure frequency. Context Finder measures <em>structural neighborhood change</em>&mdash;when a concept enters a new risk cluster, acquires new third-party dependencies, or forces management to add explicit disclaimers. See full criteria in <a href="/methodology.html" class="proof-link">Methodology &amp; Shift Definitions</a>.</li>
+    </ul>
+
+    <h2>2. Shift-by-Shift Evolution: Filings vs. Business Press</h2>
+    <p>
+      Semantic telemetry is most powerful when paired with what the business media was reporting in real time. Below are four verified structural shifts across the FY2021&ndash;FY2025 window.
+    </p>
+
+    <div class="timeline-card">
+      <div class="timeline-meta">Shift 01 &middot; Paid Sharing &amp; Enforcement Architecture (2023&ndash;2024)</div>
+      <h3>From Informal Password Sharing to Explicit Terms-of-Use Enforcement</h3>
+      <div class="timeline-grid">
+        <div>
+          <h4>10-K Disclosure Drift</h4>
+          <p>Management elevated multi-household account usage into formal Item 1A risk language, stating Netflix has &ldquo;increased enforcement of and will continue to enforce our terms of use to limit multi-household usage and shared viewing outside of a household&rdquo;&mdash;and cautioning that adjustments &ldquo;may not be well-received by consumers.&rdquo;</p>
+        </div>
+        <div>
+          <h4>Business Press Context</h4>
+          <p>In early 2023, media coverage centered on the estimate of more than 100 million non-paying households. As paid sharing rolled out globally, headlines in <em>Variety</em> (July 2023) and <em>Marketing Week</em> (April 2024) shifted abruptly to surging net additions&mdash;5.89M in Q2 2023 (vs. 1.77M consensus) and 9.33M in Q1 2024&mdash;helping lift paid memberships to roughly 302M by year-end 2024.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-meta">Shift 02 &middot; The Advertising &amp; Measurement Risk Cluster (FY2024 10-K)</div>
+      <h3>Building an Ad-Tech Perimeter Before Material Revenue</h3>
+      <div class="timeline-grid">
+        <div>
+          <h4>10-K Disclosure Drift</h4>
+          <p>Advertising graduated into a standalone Item 1A risk cluster citing &ldquo;limited experience and operating history offering advertising on our service,&rdquo; seasonal and cyclical ad spend, third-party analytics and measurement policy risk, connected-TV pricing changes, and ad-targeting privacy regulations.</p>
+        </div>
+        <div>
+          <h4>Business Press Context</h4>
+          <p>While trade press covered advertiser upfronts and ad-tier adoption, the FY2024 10-K disclosure revealed the structural asymmetry behind the headlines: Netflix was taking on full ad-tech, measurement, and privacy-compliance exposure years before advertising revenue reached maturity.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-meta">Shift 03 &middot; Scale, Margins &amp; Expansion Footprint (FY2024&ndash;FY2025)</div>
+      <h3>Operating Leverage Meets a Broader Entertainment Definition</h3>
+      <div class="timeline-grid">
+        <div>
+          <h4>10-K Disclosure Drift</h4>
+          <p>Netflix broadened its core business overview beyond on-demand series and films to explicitly encompass <em>games and live programming</em>, expanding operational risk language around scaling live delivery, third-party cloud infrastructure, and member retention across diverse content formats.</p>
+        </div>
+        <div>
+          <h4>Business Press Context</h4>
+          <p>Financial press highlighted Netflix&rsquo;s margin inflection: revenue climbed from $39.0B in FY2024 (+16% YoY) to $45.2B in FY2025 (+15.9% YoY), while operating margin widened from 26.7% to 29.5% and net income reached $11.0B. The filing telemetry showed the operational complexity arriving right alongside that profitability surge.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-meta">Shift 04 &middot; The M&amp;A Risk Perimeter (FY2025 10-K, Filed Jan 23, 2026)</div>
+      <h3>Two New Risk Factors Enter Item 1A</h3>
+      <div class="timeline-grid">
+        <div>
+          <h4>10-K Disclosure Drift</h4>
+          <p>Total Item 1A risk factors expanded from <strong>31 in FY2024 to 33 in FY2025</strong> (with 2 new and 6 reworded), introducing explicit language around regulatory delays, integration risk, missed synergies, and a potential multi-billion-dollar termination fee tied to major acquisition activity.</p>
+        </div>
+        <div>
+          <h4>Business Press Context</h4>
+          <p>Pairing the filing diff with deal-related media coverage gives investors a clear read on downside framing: management&rsquo;s formal risk vocabulary now reflects the legal and execution overhang of mega-scale M&amp;A&mdash;a structural break from Netflix&rsquo;s historical organic-build posture.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>3. Side-by-Side Evidence Exhibit</h2>
+    <p>Representative passages verifying how Context Finder classifies structural shifts rather than raw keyword frequency:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Filing &amp; Section</th>
+            <th>Observed Language</th>
+            <th>Telemetry Classification</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>FY2024 10-K</strong><br />Item 1A (Jan 27, 2025)</td>
+            <td>&ldquo;We have limited experience and operating history offering advertising on our service, and our advertising revenue may not grow as we expect.&rdquo;</td>
+            <td><strong>New Risk Cluster</strong><br />Adds measurement, third-party policy &amp; privacy dependencies</td>
+            <td><a href="https://static.poder360.com.br/2025/07/Netflix-10-K-01272025.pdf" target="_blank" rel="noopener" class="proof-link">SEC 10-K PDF</a></td>
+          </tr>
+          <tr>
+            <td><strong>FY2024 / FY2025 10-K</strong><br />Item 1A</td>
+            <td>&ldquo;...we have increased enforcement of and will continue to enforce our terms of use to limit multi-household usage and shared viewing outside of a household.&rdquo;</td>
+            <td><strong>Enforcement Reclassification</strong><br />Shifts from informal behavior to explicit contract risk</td>
+            <td><a href="https://s22.q4cdn.com/959853165/files/doc_financials/2025/ar/99482238-46b2-4d0d-b292-40e6781bdf03.pdf" target="_blank" rel="noopener" class="proof-link">FY2025 Annual Report</a></td>
+          </tr>
+          <tr>
+            <td><strong>FY2025 10-K</strong><br />Item 1A (Jan 23, 2026)</td>
+            <td>33 total risk factors (vs. 31 in FY2024); 2 new M&amp;A-related disclosures covering regulatory delay, integration, missed synergies, and potential $5.8B termination fee.</td>
+            <td><strong>Perimeter Expansion</strong><br />Marks transition into mega-deal execution risk</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm" target="_blank" rel="noopener" class="proof-link">SEC EDGAR HTML</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. What This Means for Decision-Makers</h2>
+    <ul>
+      <li><strong>Disclosure &amp; Narrative Drift Audit (Fixed Deliverable):</strong> Audit your own or a competitor&rsquo;s 5-year filings alongside contemporaneous press to surface blind spots before earnings calls, board reviews, or regulatory scrutiny.</li>
+      <li><strong>Competitive Positioning &amp; Catalog Stress-Test (Fixed Deliverable):</strong> Apply the same Context Finder telemetry to product catalogs and customer language to detect when a category is quietly redefining itself around you.</li>
+    </ul>
+
+    <div class="cta-box">
+      <h2>Want to see what your own filings or competitor disclosures are quietly redefining?</h2>
+      <p>
+        Sophyx delivers fixed-scope, audit-grade semantic telemetry briefings backed by primary SEC citations and contemporaneous press context&mdash;no new software platform required.
+      </p>
+      <a href="mailto:john@johnfeier.com?subject=Disclosure%20Drift%20Audit%20Inquiry" class="btn">Request a Briefing &rarr; john@johnfeier.com</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Sophyx &middot; John Feier, MBA &middot; Independent Business Analytics Consulting &middot; Powered by Context Finder.
+      Data verified against Netflix, Inc. Form 10-K filings (FY2024 filed Jan 27, 2025; FY2025 filed Jan 23, 2026).
+    </div>
+  </footer>
+
+</body>
+</html>
