@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Context Finder | Business Intelligence &amp; Strategic Analytics — analytics.johnfeier.com</title>
-  <meta name="description" content="Auditable semantic telemetry, early-warning category detection, and pricing and positioning stress-testing by John Feier, MBA." />
+  <title>Sophyx | Qualitative data...quantified. — Context Finder</title>
+  <meta name="description" content="Longitudinal 10-K footnote and disclosure telemetry by John Feier, MBA. Auditable semantic telemetry, early-warning category detection, and positioning stress-testing." />
   <style>
     :root {
       --bg-primary: #081523;
@@ -79,6 +79,151 @@
       background: rgba(94, 234, 212, 0.1);
     }
 
+    /* Light Editorial Hero & Proof Strip */
+    .sophyx-hero-wrap {
+      --bg: #f9f8f6;
+      --surface: #ffffff;
+      --ink: #1a1d20;
+      --muted: #525860;
+      --accent: #c5a059;
+      --border: rgba(26, 29, 32, 0.14);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 64px 24px 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sophyx-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .sophyx-eyebrow {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .sophyx-motto {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      font-weight: 500;
+    }
+
+    .sophyx-motto span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .sophyx-subhead {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 28px;
+    }
+
+    .sophyx-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .sophyx-btn {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 4px;
+      border: 1px solid var(--ink);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sophyx-btn-primary {
+      background: var(--ink);
+      color: #f9f8f6;
+    }
+
+    .sophyx-btn-primary:hover {
+      background: #2f353b;
+    }
+
+    .sophyx-btn-secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .sophyx-btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .sophyx-proof-label {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .sophyx-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .sophyx-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      padding: 20px;
+      border-radius: 4px;
+    }
+
+    .sophyx-metric {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .sophyx-card-title {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .sophyx-card p {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sophyx-footnote-bar {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: rgba(197, 160, 89, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+    }
+
+    /* Dark Context Finder Body */
     .hero {
       padding: 64px 0 48px;
       display: grid;
@@ -96,7 +241,7 @@
       margin-bottom: 12px;
     }
 
-    h1 {
+    h2.hero-heading {
       font-size: 2.5rem;
       line-height: 1.18;
       margin-bottom: 18px;
@@ -239,11 +384,106 @@
       .hero, .pillars, .engagement-grid {
         grid-template-columns: 1fr;
       }
-      h1 {
+      h2.hero-heading {
         font-size: 2rem;
       }
     }
+
+    @media (max-width: 780px) {
+      .sophyx-proof-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://sophyx.io/#webpage",
+        "url": "https://sophyx.io/",
+        "name": "Sophyx | Qualitative data...quantified.",
+        "mainEntity": {
+          "@id": "https://sophyx.io/#software"
+        },
+        "about": {
+          "@id": "https://sophyx.io/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://sophyx.io/#organization",
+        "name": "Sophyx",
+        "url": "https://sophyx.io/",
+        "slogan": "Qualitative data...quantified.",
+        "description": "Longitudinal disclosure telemetry and strategic analytics evaluating market drift, filing shifts, and competitive positioning.",
+        "founder": {
+          "@id": "https://sophyx.io/#john-feier"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Analytical Demonstrations & Strategic Assessments",
+          "itemListElement": [
+            {
+              "@type": "OfferCatalog",
+              "name": "Diagnostic Assessment",
+              "itemListElement": [
+                {
+                  "@type": "Service",
+                  "name": "Disclosure & Narrative Drift Audit",
+                  "description": "Multi-period telemetry across 10-K/10-Q footnotes, MD&A sections, risk factors, and earnings call language to surface shifts in operational emphasis and risk framing."
+                }
+              ]
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Market Intelligence",
+              "itemListElement": [
+                {
+                  "@type": "Service",
+                  "name": "Competitive Positioning & Catalog Stress-Test",
+                  "description": "Cross-competitor semantic mapping of product positioning, pricing tiers, and buyer-intent framing to identify differentiation gaps and margin-preserving messaging angles."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://sophyx.io/#software",
+        "name": "Context Finder",
+        "url": "https://analytics.johnfeier.com/",
+        "applicationCategory": "Business intelligence and strategic analytics",
+        "description": "Structured semantic telemetry engine underlying Sophyx, mapping domain-level structural movement across filings, market messaging, and product catalogs.",
+        "audience": [
+          { "@type": "Audience", "audienceType": "Leadership teams" },
+          { "@type": "Audience", "audienceType": "Strategy leads" },
+          { "@type": "Audience", "audienceType": "Analysts" }
+        ],
+        "provider": {
+          "@id": "https://sophyx.io/#organization"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sophyx.io/#john-feier",
+        "name": "John Feier",
+        "jobTitle": "Independent Business Analytics Consultant",
+        "description": "Provides independent strategic assessments and bespoke analytical demonstrations through Sophyx and Context Finder, combining graduate training in accounting and financial analysis with custom semantic classification architecture.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "MBA"
+        },
+        "worksFor": {
+          "@id": "https://sophyx.io/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -254,11 +494,71 @@
     </div>
   </header>
 
+  <section class="sophyx-hero-wrap" aria-label="Sophyx hero and filing proof strip">
+    <div class="sophyx-inner">
+      <p class="sophyx-eyebrow">Sophyx &middot; Longitudinal Filing Telemetry</p>
+      <h1 class="sophyx-motto">Qualitative data<span>...quantified.</span></h1>
+      <p class="sophyx-subhead">
+        Audit-grade semantic telemetry across 5-year 10-K footnotes, MD&amp;A, and risk
+        factors&mdash;built to show what management suddenly has to define before
+        consensus catches up.
+      </p>
+
+      <div class="sophyx-actions">
+        <!-- Swap mailto to contact@sophyx.io once DNS forwarding and Gmail "Send mail as" are verified -->
+        <a class="sophyx-btn sophyx-btn-primary" href="mailto:john@johnfeier.com?subject=Sophyx%20Disclosure%20Brief">
+          Request a Disclosure Brief
+        </a>
+        <a class="sophyx-btn sophyx-btn-secondary" href="https://analytics.johnfeier.com/">
+          Context Finder Engine
+        </a>
+      </div>
+
+      <p class="sophyx-proof-label">Proof Strip &middot; Public Receipts (2022&ndash;2025 vs. 2026)</p>
+      <div class="sophyx-proof-grid">
+        <article class="sophyx-card">
+          <p class="sophyx-metric">1,686 shifts</p>
+          <h2 class="sophyx-card-title">12-Industry 10-K Radar</h2>
+          <p>
+            587 filings benchmarked. Cross-sector surges led by <strong>tariff</strong> (19),
+            <strong>cybersecurity</strong> (12), <strong>threat</strong> (10), and
+            <strong>incident</strong> (9).
+          </p>
+        </article>
+
+        <article class="sophyx-card">
+          <p class="sophyx-metric">NEW Alerts</p>
+          <h2 class="sophyx-card-title">Dated Bluesky Receipts</h2>
+          <p>
+            Public callouts on <strong>NFLX</strong> and <strong>CMCSA</strong> plus fresh
+            footnote entries like <strong>FCX</strong> (<code>ptfi</code>) and
+            <strong>CRM</strong> (<code>informatica</code>).
+          </p>
+        </article>
+
+        <article class="sophyx-card">
+          <p class="sophyx-metric">2 Audits</p>
+          <h2 class="sophyx-card-title">Scoped Advisory Scope</h2>
+          <p>
+            Disclosure &amp; narrative drift audits and competitive positioning / catalog
+            stress-tests led by John Feier, MBA.
+          </p>
+        </article>
+      </div>
+
+      <div class="sophyx-footnote-bar">
+        <strong>Specificity vs. generality:</strong> Broad nouns like <code>software</code>
+        need section context&mdash;footnotes isolate binding triggers, while MD&amp;A and
+        risk factors frame the broader narrative.
+      </div>
+    </div>
+  </section>
+
   <main class="container">
     <section class="hero">
       <div>
         <div class="eyebrow">Business Intelligence &amp; Strategic Analytics</div>
-        <h1>Discover what conventional analysis overlooks.</h1>
+        <h2 class="hero-heading">Discover what conventional analysis overlooks.</h2>
         <p class="hero-sub">
           Structured semantic telemetry for leadership teams, strategy leads, and analysts evaluating market drift, disclosure shifts, and competitive positioning.
         </p>
@@ -297,46 +597,4 @@
     </section>
 
     <section class="section">
-      <h2 class="section-title">Analytical Demonstrations &amp; Strategic Assessments</h2>
-      <p class="section-lead">
-        Scoped, fixed-deliverable engagements designed to deliver decision-ready findings without multi-month software integration.
-      </p>
-      <div class="engagement-grid">
-        <div class="card">
-          <div class="badge">Diagnostic Assessment</div>
-          <h3>Disclosure &amp; Narrative Drift Audit</h3>
-          <p>
-            Comparative multi-period telemetry across 10-K/10-Q MD&amp;A sections, risk factors, and earnings call language to surface subtle shifts in operational emphasis and risk framing.
-          </p>
-        </div>
-        <div class="card">
-          <div class="badge">Market Intelligence</div>
-          <h3>Competitive Positioning &amp; Catalog Stress-Test</h3>
-          <p>
-            Cross-competitor semantic mapping of product positioning, pricing tiers, and buyer-intent framing to pinpoint differentiation gaps and margin-preserving messaging angles.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="principal-box">
-        <div class="principal-info">
-          <h2>John Feier, MBA</h2>
-          <div class="principal-role">Independent Business Analytics Consultant</div>
-          <p class="principal-bio">
-            Combining graduate training in accounting and financial analysis with custom semantic classification architecture, John Feier provides independent strategic assessments and bespoke analytical demonstrations through Context Finder.
-          </p>
-        </div>
-        <a href="mailto:john@johnfeier.com?subject=Context%20Finder%20Consultation" class="btn-primary">Contact John Feier</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <div>&copy; 2026 John Feier &middot; <a href="https://contextfinder.johnfeier.com">Context Finder</a> &middot; <a href="https://sophyx.io">sophyx.io</a></div>
-    <div>Business Intelligence &amp; Strategic Analytics</div>
-  </footer>
-
-</body>
-</html>
+      <h2 class="section-title">Analytical Demonstrations
