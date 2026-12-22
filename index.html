@@ -213,6 +213,14 @@
       margin: 0;
     }
 
+    .sophyx-card a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2px;
+    }
+
     .sophyx-footnote-bar {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.9rem;
@@ -417,6 +425,10 @@
         "@id": "https://sophyx.io/#organization",
         "name": "Sophyx",
         "url": "https://sophyx.io/",
+        "sameAs": [
+          "https://bsky.app/profile/johnfeier.bsky.social",
+          "https://analytics.johnfeier.com/"
+        ],
         "slogan": "Qualitative data...quantified.",
         "description": "Longitudinal disclosure telemetry and strategic analytics evaluating market drift, filing shifts, and competitive positioning.",
         "founder": {
@@ -472,6 +484,9 @@
         "@id": "https://sophyx.io/#john-feier",
         "name": "John Feier",
         "jobTitle": "Independent Business Analytics Consultant",
+        "sameAs": [
+          "https://bsky.app/profile/johnfeier.bsky.social"
+        ],
         "description": "Provides independent strategic assessments and bespoke analytical demonstrations through Sophyx and Context Finder, combining graduate training in accounting and financial analysis with custom semantic classification architecture.",
         "hasCredential": {
           "@type": "EducationalOccupationalCredential",
@@ -533,6 +548,7 @@
             Public callouts on <strong>NFLX</strong> and <strong>CMCSA</strong> plus fresh
             footnote entries like <strong>FCX</strong> (<code>ptfi</code>) and
             <strong>CRM</strong> (<code>informatica</code>).
+            <a href="https://bsky.app/profile/johnfeier.bsky.social" target="_blank" rel="noopener noreferrer">@johnfeier.bsky.social</a>
           </p>
         </article>
 
@@ -597,4 +613,46 @@
     </section>
 
     <section class="section">
-      <h2 class="section-title">Analytical Demonstrations
+      <h2 class="section-title">Analytical Demonstrations &amp; Strategic Assessments</h2>
+      <p class="section-lead">
+        Scoped, fixed-deliverable engagements designed to deliver decision-ready findings without multi-month software integration.
+      </p>
+      <div class="engagement-grid">
+        <div class="card">
+          <div class="badge">Diagnostic Assessment</div>
+          <h3>Disclosure &amp; Narrative Drift Audit</h3>
+          <p>
+            Comparative multi-period telemetry across 10-K/10-Q MD&amp;A sections, risk factors, and earnings call language to surface subtle shifts in operational emphasis and risk framing.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Market Intelligence</div>
+          <h3>Competitive Positioning &amp; Catalog Stress-Test</h3>
+          <p>
+            Cross-competitor semantic mapping of product positioning, pricing tiers, and buyer-intent framing to pinpoint differentiation gaps and margin-preserving messaging angles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="principal-box">
+        <div class="principal-info">
+          <h2>John Feier, MBA</h2>
+          <div class="principal-role">Independent Business Analytics Consultant</div>
+          <p class="principal-bio">
+            Combining graduate training in accounting and financial analysis with custom semantic classification architecture, John Feier provides independent strategic assessments and bespoke analytical demonstrations through Context Finder.
+          </p>
+        </div>
+        <a href="mailto:john@johnfeier.com?subject=Context%20Finder%20Consultation" class="btn-primary">Contact John Feier</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>&copy; 2026 John Feier &middot; <a href="https://contextfinder.johnfeier.com">Context Finder</a> &middot; <a href="https://sophyx.io">sophyx.io</a> &middot; <a href="https://bsky.app/profile/johnfeier.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a></div>
+    <div>Business Intelligence &amp; Strategic Analytics</div>
+  </footer>
+
+</body>
+</html>
