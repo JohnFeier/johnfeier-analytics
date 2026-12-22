@@ -263,6 +263,64 @@
       color: var(--muted);
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://analytics.johnfeier.com/#person",
+      "name": "John Feier",
+      "honorificSuffix": "MBA",
+      "jobTitle": "Independent Business Analytics Consultant",
+      "url": "https://analytics.johnfeier.com/",
+      "email": "mailto:contact@sophyx.io"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://sophyx.io/#organization",
+      "name": "Sophyx",
+      "url": "https://sophyx.io/",
+      "founder": { "@id": "https://analytics.johnfeier.com/#person" },
+      "email": "contact@sophyx.io"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://contextfinder.johnfeier.com/#software",
+      "name": "Context Finder",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://contextfinder.johnfeier.com/",
+      "creator": { "@id": "https://analytics.johnfeier.com/#person" },
+      "provider": { "@id": "https://sophyx.io/#organization" }
+    },
+    {
+      "@type": "Report",
+      "@id": "https://analytics.johnfeier.com/case-study-nflx.html#report",
+      "url": "https://analytics.johnfeier.com/case-study-nflx.html",
+      "headline": "When Netflix Had to Redefine Itself: A 5-Year Disclosure Drift Audit (FY2021–FY2025)",
+      "description": "Audit-grade semantic telemetry across Netflix Form 10-K filings (FY2021–FY2025), paired with contemporaneous business press.",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": { "@id": "https://analytics.johnfeier.com/#person" },
+      "publisher": { "@id": "https://sophyx.io/#organization" },
+      "about": [
+        {
+          "@type": "Corporation",
+          "name": "Netflix, Inc.",
+          "tickerSymbol": "NFLX"
+        },
+        { "@id": "https://contextfinder.johnfeier.com/#software" }
+      ],
+      "isBasedOn": {
+        "@type": "TechArticle",
+        "@id": "https://analytics.johnfeier.com/methodology.html#article",
+        "url": "https://analytics.johnfeier.com/methodology.html"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
