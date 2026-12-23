@@ -198,6 +198,18 @@
       margin: 0 0 6px;
     }
 
+    .sophyx-metric a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 4px;
+      transition: color 0.15s ease;
+    }    
+
+    .sophyx-metric a:hover {
+      color: var(--accent);
+    }
+
     .sophyx-card-title {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.9rem;
@@ -532,7 +544,7 @@
       <p class="sophyx-proof-label">Proof Strip &middot; Public Receipts (2022&ndash;2025 vs. 2026)</p>
       <div class="sophyx-proof-grid">
         <article class="sophyx-card">
-          <p class="sophyx-metric">1,686 shifts</p>
+          <p class="sophyx-metric"><a href="methodology.html">1,686 shifts</a></p>
           <h2 class="sophyx-card-title">12-Industry 10-K Radar</h2>
           <p>
             587 filings benchmarked. Cross-sector surges led by <strong>tariff</strong> (19),
