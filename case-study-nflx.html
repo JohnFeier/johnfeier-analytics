@@ -224,6 +224,11 @@
 
     tr:last-child td { border-bottom: none; }
 
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+    }
+
     .cta-box {
       background: var(--ink);
       color: var(--bg);
@@ -301,7 +306,7 @@
       "headline": "When Netflix Had to Redefine Itself: A 5-Year Disclosure Drift Audit (FY2021–FY2025)",
       "description": "Audit-grade semantic telemetry across Netflix Form 10-K filings (FY2021–FY2025), paired with contemporaneous business press.",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-23",
       "author": { "@id": "https://analytics.johnfeier.com/#person" },
       "publisher": { "@id": "https://sophyx.io/#organization" },
       "about": [
@@ -309,6 +314,11 @@
           "@type": "Corporation",
           "name": "Netflix, Inc.",
           "tickerSymbol": "NFLX"
+        },
+        {
+          "@type": "Corporation",
+          "name": "Comcast Corporation",
+          "tickerSymbol": "CMCSA"
         },
         { "@id": "https://contextfinder.johnfeier.com/#software" }
       ],
@@ -441,7 +451,7 @@
       </div>
     </div>
 
-    <h2>3. Side-by-Side Evidence Exhibit</h2>
+    <h2>3. Side-by-Side Evidence Exhibit &amp; Peer Multipliers</h2>
     <p>Representative passages verifying how Context Finder classifies structural shifts rather than raw keyword frequency:</p>
 
     <div class="table-wrap">
@@ -472,6 +482,36 @@
             <td>33 total risk factors (vs. 31 in FY2024); 2 new M&amp;A-related disclosures covering regulatory delay, integration, missed synergies, and potential $5.8B termination fee.</td>
             <td><strong>Perimeter Expansion</strong><br />Marks transition into mega-deal execution risk</td>
             <td><a href="https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm" target="_blank" rel="noopener" class="proof-link">SEC EDGAR HTML</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Footnote Lexical Multipliers: NFLX vs. CMCSA</h3>
+    <p>Within the Media &amp; Telecom slice of the 1,686-shift corpus, comparing new footnote terms and frequency multipliers highlights issuer-specific deal mechanics against sector peer framing:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Issuer</th>
+            <th>New Terms (<span class="mono">NEW</span>)</th>
+            <th>Elevated Multipliers</th>
+            <th>Structural Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NFLX</strong></td>
+            <td><span class="mono">wbd</span>, <span class="mono">merger</span>, <span class="mono">ddtl</span>, <span class="mono">bridge</span></td>
+            <td><span class="mono">transaction</span> (3.3x), <span class="mono">hedge</span> (2.9x)</td>
+            <td>Committed financing, M&amp;A execution, and exposure-hedging cluster.</td>
+          </tr>
+          <tr>
+            <td><strong>CMCSA</strong></td>
+            <td><span class="mono">versant</span></td>
+            <td><span class="mono">connectivity</span> (2.1x)</td>
+            <td>Portfolio separation/brand carve-out paired with core network framing.</td>
           </tr>
         </tbody>
       </table>
