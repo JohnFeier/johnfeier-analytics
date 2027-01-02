@@ -676,25 +676,57 @@
     <div>Business Intelligence &amp; Strategic Analytics</div>
   </footer>
 
+<div id="live-audit-mount" style="display:none; max-width:980px; margin:0 auto 48px; padding:0 24px;"></div>
+
 <script>
   const params = new URLSearchParams(window.location.search);
   const sessionId = params.get("session_id");
 
   if (sessionId) {
+    const mount = document.getElementById("live-audit-mount");
+    mount.style.display = "block";
+    mount.innerHTML = `<div class="sophyx-card"><p class="sophyx-eyebrow">Verifying Stripe session &amp; running SEC EDGAR audit...</p></div>`;
+
     fetch("https://contextfinder.johnfeier.com/api/company-audit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        session_id: sessionId,
-        company: "NFLX"
-      })
+      body: JSON.stringify({ session_id: sessionId, company: "NFLX" })
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log("Audit result:", data);
-        // data.status === "ok" and data.card holds the audit output
+        if (data.status !== "ok" || !data.card) {
+          mount.innerHTML = `<div class="sophyx-card"><p style="color:#b91c1c;">Audit error: ${data.error || "Unable to load audit."}</p></div>`;
+          return;
+        }
+        const c = data.card;
+        mount.innerHTML = `
+          <div style="background:#f9f8f6; color:#1a1d20; padding:28px; border-radius:6px; border:1px solid rgba(26,29,32,0.14); border-top:4px solid #c5a059;">
+            <p class="sophyx-eyebrow">${c.name} (${c.ticker}) · CIK ${c.cik} · ${c.label}</p>
+            <div class="sophyx-proof-grid" style="margin-top:16px;">
+              <div class="sophyx-card">
+                <p class="sophyx-card-title">Early Warning</p>
+                <p style="font-weight:700; color:#1a1d20; margin-bottom:6px;">${c.earlyWarning.verdict}</p>
+                <p>${c.earlyWarning.detail}</p>
+              </div>
+              <div class="sophyx-card">
+                <p class="sophyx-card-title">Pricing</p>
+                <p style="font-weight:700; color:#1a1d20; margin-bottom:6px;">${c.pricing.verdict}</p>
+                <p>${c.pricing.detail}</p>
+              </div>
+              <div class="sophyx-card">
+                <p class="sophyx-card-title">Telemetry</p>
+                <p style="font-weight:700; color:#1a1d20; margin-bottom:6px;">${c.telemetry.verdict}</p>
+                <p>${c.telemetry.detail}</p>
+              </div>
+            </div>
+            <p class="sophyx-footnote-bar" style="margin-top:16px;">${c.footnote}</p>
+          </div>
+        `;
       })
-      .catch((err) => console.error("Audit request failed:", err));
+      .catch((err) => {
+        console.error("Audit request failed:", err);
+        mount.innerHTML = `<div class="sophyx-card"><p style="color:#b91c1c;">Request failed. Check console for details.</p></div>`;
+      });
   }
 </script>
   
