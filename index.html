@@ -676,5 +676,25 @@
     <div>Business Intelligence &amp; Strategic Analytics</div>
   </footer>
 
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get("session_id");
+
+  if (sessionId) {
+    // Replace with your exact clarity-api audit route and payload
+    fetch("https://contextfinder.johnfeier.com/api/audit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, ticker: "NFLX" })
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("Audit result:", data);
+        // Render earlyWarning, pricing, telemetry, filings, footnote into your DOM
+      })
+      .catch((err) => console.error("Audit request failed:", err));
+  }
+</script>
+  
 </body>
 </html>
